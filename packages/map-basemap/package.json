@@ -1,0 +1,27 @@
+{
+  "name": "@ec/map-basemap",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "scripts": {
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/index.test.mjs"
+  },
+  "peerDependencies": {
+    "maplibre-gl": "^6.19.0"
+  },
+  "devDependencies": {
+    "@ec/typescript-config": "workspace:*",
+    "maplibre-gl": "^6.19.0",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,113 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-service
+  namespace: ecommerce-microservices
+  labels:
+    app: order-service
+    app.kubernetes.io/name: order-service
+    app.kubernetes.io/part-of: ecommerce-system
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: order-service
+  template:
+    metadata:
+      labels:
+        app: order-service
+        app.kubernetes.io/name: order-service
+        app.kubernetes.io/part-of: ecommerce-system
+    spec:
+      initContainers:
+        - name: wait-and-migrate
+          image: ec-order-service:latest
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - |
+              echo "Waiting for postgres to become available..."
+              until python -c "import socket; s = socket.socket(); s.connect(('postgres', 5432)); s.close()" 2>/dev/null; do
+                sleep 2
+              done
+              echo "Running migrations for order-service..."
+              python manage.py migrate --noinput
+          envFrom:
+            - configMapRef:
+                name: services-config
+          env:
+            - name: DB_NAME
+              value: "order_db"
+            - name: DB_USER
+              value: "order_user"
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: services-secrets
+                  key: ORDER_DB_PASSWORD
+            - name: DJANGO_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: services-secrets
+                  key: DJANGO_SECRET_KEY
+      containers:
+        - name: order-service
+          image: ec-order-service:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: services-config
+          env:
+            - name: DB_NAME
+              value: "order_db"
+            - name: DB_USER
+              value: "order_user"
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: services-secrets
+                  key: ORDER_DB_PASSWORD
+            - name: DJANGO_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: services-secrets
+                  key: DJANGO_SECRET_KEY
+            - name: JWT_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: services-secrets
+                  key: JWT_SECRET_KEY
+            - name: INTERNAL_SERVICE_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: services-secrets
+                  key: INTERNAL_SERVICE_KEY
+          ports:
+            - name: http
+              containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /health/
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 15
+            timeoutSeconds: 10
+            failureThreshold: 5
+          livenessProbe:
+            httpGet:
+              path: /health/
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 20
+            timeoutSeconds: 10
+            failureThreshold: 5
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "25m"
+            limits:
+              memory: "384Mi"
+              cpu: "500m"
