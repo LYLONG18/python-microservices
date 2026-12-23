@@ -75,7 +75,7 @@ git commit -m "feat(profile): add ProfileSidebar and PersonalInfoTab components"
   - Recipient Full Name & Phone
   - City / Province badge (e.g. *Phnom Penh*, *Siem Reap*)
   - Full detailed address: Sangkat/Commune, Khan/District, Street & House
-  - Courier Landmark notice (e.g. *"Near Brown Coffee BKK57"*)
+  - Courier Landmark notice (e.g. *"Example Building 2"*)
   - Default Address badge (`Default Delivery Address`)
 - Actions per card:
   - `Edit Address`

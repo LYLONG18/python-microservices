@@ -456,7 +456,7 @@ git commit -m "fix(web): define forest token, unlock guest checkout, prevent dup
 **Step 1: Write the failing tests**
 
 Create `apps/web/__tests__/order-history-and-invoice.test.tsx`:
-- Asserts `OrderHistoryTab` renders the `"No orders yet"` empty state (NEVER fake `"Sophea Chan"` demo orders) when `fetchCustomerOrders()` returns `[]`.
+- Asserts `OrderHistoryTab` renders the `"No orders yet"` empty state (NEVER fake `"Demo One"` demo orders) when `fetchCustomerOrders()` returns `[]`.
 - Asserts `SHIPPED` renders `"Out for Delivery"` / `"Shipped"` and `CANCELLED` renders `"Cancelled"` (NEVER `"Pending"`).
 - Asserts `InvoiceClient` renders `"Awaiting Payment"` (NEVER `"Paid"`) when `paymentStatus === "UNPAID"` and `paymentMethod === "khqr"`.
 
@@ -479,7 +479,7 @@ Expected: FAIL (demo orders injected, `CANCELLED` shows `Pending`, `InvoiceClien
 3. `OrderHistoryTab.tsx`: delete `DEMO_ORDERS` injection; add explicit `shipped`, `cancelled`, `refunded` status badge branches; show a **"Resume KHQR Payment"** button for `UNPAID` + `KHQR` + non-cancelled orders opening `KhqrModal`.
 4. `InvoiceClient.tsx`: render true payment status (`PAID` -> `"Paid"`, `REFUNDED` -> `"Refunded"`, `status === "cancelled"` -> `"Cancelled"`, `COD` -> `"Due at Delivery"`, else `"Awaiting Payment"`).
 5. **Antislop Hard Gate Cleanup (`R-02, R-17, R-18, R-24, R-26, R-32, R-36, R-38`):**
-   - `apps/web/app/page.tsx`: compute real department counts dynamically from `allProducts`; remove fictional customer testimonials (`Sophea C.`, `Vireak R.`, `Dara K.`) and replace with factual Cambodia Delivery & Exchange Service Guarantees section; bind Telegram CTA to `process.env.NEXT_PUBLIC_TELEGRAM_URL || "https://t.me/clothesconcierge"`.
+   - `apps/web/app/page.tsx`: compute real department counts dynamically from `allProducts`; remove fictional customer testimonials (`Demo One C.`, `Demo Two R.`, `Dara K.`) and replace with factual Cambodia Delivery & Exchange Service Guarantees section; bind Telegram CTA to `process.env.NEXT_PUBLIC_TELEGRAM_URL || "https://t.me/clothesconcierge"`.
    - `Footer.tsx` & `NewsletterForm.tsx`: fix `/catalog?dept=shoes`, `/#pieces`, logged-in account link `/profile`; remove nonexistent `WELCOME10` discount code promise (confirm capsule alert signup honestly without promising an unsupported checkout coupon); remove em dash on line 314.
    - `Header.tsx`: use Next.js `useRouter().push()` instead of `window.location.href`; fix denim mega-menu filter (`search: "Denim"` instead of `subcategory: "sweater"`); fix Lookbook button off-homepage (`router.push("/#pieces")`).
    - `AddToCartButton.tsx`: replace dead `"Fit & Size Guide"` `<span>` with a real `<button type="button">` opening an accessible Size Chart modal (closable with `Escape`).
@@ -1164,7 +1164,7 @@ from django.core.management import call_command
 def test_seed_users_is_idempotent_across_repeated_calls(db):
     call_command("seed_users")
     call_command("seed_users")
-    assert User.objects.filter(email="admin@clothes.ec", is_staff=True).exists()
+    assert User.objects.filter(email="admin@example.com", is_staff=True).exists()
 ```
 
 **Step 2: Run test to verify it fails**

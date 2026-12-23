@@ -480,7 +480,7 @@ export default async function Home() {
                 express rider.&rdquo;
               </p>
               <div className="pt-3 border-t border-border flex justify-between items-center text-[11px]">
-                <span className="font-semibold text-ink">Sophea C.</span>
+                <span className="font-semibold text-ink">Demo One</span>
                 <span className="text-ink-soft">Raw Denim Jacket</span>
               </div>
             </div>
@@ -495,7 +495,7 @@ export default async function Home() {
                 fast.&rdquo;
               </p>
               <div className="pt-3 border-t border-border flex justify-between items-center text-[11px]">
-                <span className="font-semibold text-ink">Vireak R.</span>
+                <span className="font-semibold text-ink">Demo Two</span>
                 <span className="text-ink-soft">Thermal Long Sleeve</span>
               </div>
             </div>

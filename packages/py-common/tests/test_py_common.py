@@ -16,7 +16,7 @@ def test_jwt_roundtrip_and_type_validation():
     signing_key = "test-signing-key-" * 3  # gitleaks:allow
     tokens = generate_jwt_tokens(
         user_id=42,
-        email="qa@clothes.ec",
+        email="fixture8@example.com",
         username="qa_user",
         secret_key=signing_key,
     )
@@ -26,7 +26,7 @@ def test_jwt_roundtrip_and_type_validation():
         expected_type="access",
     )
     assert access_payload["user_id"] == 42
-    assert access_payload["email"] == "qa@clothes.ec"
+    assert access_payload["email"] == "fixture8@example.com"
 
     with pytest.raises(ValueError, match="Invalid token type"):
         decode_jwt_token(

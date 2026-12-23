@@ -12,12 +12,12 @@ def api_client():
 class TestAdminAuth:
     def test_jwt_claims_include_staff_status(self):
         admin = User.objects.create_superuser(
-            email="admin@clothes.ec",
+            email="admin@example.com",
             username="ec_admin",
             password="AdminPassword123!"
         )
         customer = User.objects.create_user(
-            email="customer@clothes.ec",
+            email="fixture3@example.com",
             username="ec_customer",
             password="CustomerPassword123!"
         )
@@ -34,13 +34,13 @@ class TestAdminAuth:
 
     def test_admin_login_success_for_staff(self, api_client):
         User.objects.create_user(
-            email="staff@clothes.ec",
+            email="fixture4@example.com",
             username="staff_user",
             password="StaffPassword123!",
             is_staff=True
         )
         response = api_client.post('/api/v1/auth/admin/login/', {
-            "email": "staff@clothes.ec",
+            "email": "fixture4@example.com",
             "password": "StaffPassword123!"
         }, format='json')
         assert response.status_code == status.HTTP_200_OK
@@ -50,13 +50,13 @@ class TestAdminAuth:
 
     def test_admin_login_rejects_non_staff(self, api_client):
         User.objects.create_user(
-            email="regular@clothes.ec",
+            email="fixture5@example.com",
             username="reg_user",
             password="RegularPassword123!",
             is_staff=False
         )
         response = api_client.post('/api/v1/auth/admin/login/', {
-            "email": "regular@clothes.ec",
+            "email": "fixture5@example.com",
             "password": "RegularPassword123!"
         }, format='json')
         assert response.status_code == status.HTTP_403_FORBIDDEN

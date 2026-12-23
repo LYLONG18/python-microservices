@@ -40,7 +40,7 @@ describe("adminApiClient & admin API modules", () => {
 
   it("clears admin session storage and dispatches admin:auth-expired on 401", async () => {
     setStorageItem("ec_admin_auth_token", "expired-staff");
-    setStorageItem("ec_admin_user", { email: "admin@clothes.ec" });
+    setStorageItem("ec_admin_user", { email: "admin@example.com" });
     const expiredSpy = vi.fn();
     window.addEventListener("admin:auth-expired", expiredSpy);
 

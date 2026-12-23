@@ -12,8 +12,8 @@ import { getOrderById, saveOrder } from "@/lib/orders";
 import { setStorageItem, getStorageItem } from "@/lib/storage";
 
 const baseValidCustomer: CheckoutFormState = {
-  name: "Sophea Chan",
-  email: "sophea.chan@example.com",
+  name: "Demo One",
+  email: "shopperone.chan@example.com",
   phone: "012 345 678",
   address: "St 310, BKK1, Phnom Penh",
   cityProvince: "Phnom Penh",
@@ -34,7 +34,7 @@ describe("validateCustomer", () => {
   it("accepts +855 international format and provincial address without khanDistrict", () => {
     const res = validateCustomer({
       ...baseValidCustomer,
-      phone: "+855 12 345 678",
+      phone: "+855 00 000 101",
       cityProvince: "Siem Reap",
       khanDistrict: "",
     });
@@ -219,7 +219,7 @@ describe("apiClient & transformDjangoProduct", () => {
       id: "CLO-2026-REAL",
       createdAt: "2026-12-01T00:00:00Z",
       customer: {
-        name: "Sophea",
+        name: "Demo One",
         email: "s@example.com",
         phone: "012345678",
         address: "St 310",

@@ -16,7 +16,7 @@ def run_verification():
     # 1A: Staff Login
     admin_login_res = requests.post(
         f"{GATEWAY}/auth/admin/login/",
-        json={"email": "admin@clothes.ec", "password": "AdminPassword123!"},
+        json={"email": "admin@example.com", "password": "AdminPassword123!"},
         timeout=10,
     )
     assert admin_login_res.status_code == 200, f"Admin login failed: {admin_login_res.text}"
@@ -34,7 +34,7 @@ def run_verification():
     # 1B: Non-Staff Rejection
     non_staff_login_res = requests.post(
         f"{GATEWAY}/auth/admin/login/",
-        json={"email": "sophea.chan@gmail.com", "password": "Password123!"},
+        json={"email": "shopper.one@example.com", "password": "Password123!"},
         timeout=10,
     )
     assert non_staff_login_res.status_code == 403, (

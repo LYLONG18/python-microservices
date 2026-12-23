@@ -14,7 +14,7 @@ def run_test():
     print("\n--- 1. Authenticating User ---")
     login_res = requests.post(
         f"{GATEWAY}/auth/login/",
-        json={"email": "sophea.chan@gmail.com", "password": "Password123!"},
+        json={"email": "shopper.one@example.com", "password": "Password123!"},
         timeout=5,
     )
     assert login_res.status_code == 200, f"Login failed: {login_res.text}"
@@ -46,13 +46,13 @@ def run_test():
     # 3. Checkout Order (Phnom Penh Express with Chamkarmon District)
     print("\n--- 3. Checking out Order with Phnom Penh Express ---")
     checkout_payload = {
-        "name": "Sophea Chan",
+        "name": "Demo One",
         "email": user["email"],
-        "phone": "012889900",
+        "phone": "000000110",
         "city_province": "Phnom Penh",
         "khan_district": "Chamkarmon",
         "sangkat_commune": "Boeung Keng Kang I",
-        "street_address": "House #42, Street 310",
+        "street_address": "Sample Street",
         "shipping_method": "phnom_penh_express",
         "payment_method": "KHQR",
         "items": [
@@ -171,7 +171,7 @@ def run_test():
 
     admin_login_res = requests.post(
         f"{GATEWAY}/auth/admin/login/",
-        json={"email": "admin@clothes.ec", "password": "AdminPassword123!"},
+        json={"email": "admin@example.com", "password": "AdminPassword123!"},
         timeout=5,
     )
     if admin_login_res.status_code == 200:
@@ -228,10 +228,10 @@ def run_test():
         f"{GATEWAY}/orders/checkout/",
         json={
             "name": "Bopha Rath",
-            "email": "bopha@siemreap.com",
-            "phone": "098112233",
+            "email": "fixture9@example.com",
+            "phone": "000000111",
             "city_province": "Siem Reap",
-            "street_address": "Street 08, Wat Bo Village",
+            "street_address": "Sample Street",
             "shipping_method": "provincial",
             "payment_method": "KHQR",
             "items": [

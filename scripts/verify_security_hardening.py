@@ -71,7 +71,7 @@ def test_4_order_idor_protection():
     print("\n--- 4. Testing Insecure Direct Object Reference (IDOR) Order Protection ---")
     # Log in as User A
     login_a = requests.post(f"{GATEWAY}/auth/login/", json={
-        "email": "sophea.chan@gmail.com",
+        "email": "shopper.one@example.com",
         "password": "Password123!"
     })
     token_a = login_a.json()["tokens"]["access"]
@@ -79,11 +79,11 @@ def test_4_order_idor_protection():
 
     # Create Order for User A (with real inventory reservation)
     order_a_res = requests.post(f"{GATEWAY}/orders/checkout/", json={
-        "name": "Sophea Chan",
-        "email": "sophea.chan@gmail.com",
-        "phone": "012889977",
+        "name": "Demo One",
+        "email": "shopper.one@example.com",
+        "phone": "000000002",
         "city_province": "Phnom Penh",
-        "street_address": "House #42, Street 310",
+        "street_address": "Sample Street",
         "shipping_method": "phnom_penh_express",
         "payment_method": "KHQR",
         "items": [{
@@ -131,10 +131,10 @@ def test_5_guest_checkout_token_access():
     product, variant = _get_stocked_variant()
     guest_res = requests.post(f"{GATEWAY}/orders/checkout/", json={
         "name": "Guest Customer",
-        "email": "guest.buyer@gmail.com",
-        "phone": "099112233",
+        "email": "fixture10@example.com",
+        "phone": "000000112",
         "city_province": "Siem Reap",
-        "street_address": "Wat Bo Rd",
+        "street_address": "Sample Street",
         "shipping_method": "provincial",
         "payment_method": "KHQR",
         "items": [{

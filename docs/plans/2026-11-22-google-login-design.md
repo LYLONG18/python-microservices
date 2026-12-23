@@ -15,7 +15,7 @@ Enable customers to sign in or create an account with a single click using Googl
 1. **Frictionless Onboarding:** 1-click Google Sign-In button on `/login` (supporting both Sign In and Registration tabs).
 2. **Standard Shop JWT Exchange:** Google ID tokens or verified profile payloads are sent to `POST /api/v1/auth/google/` to generate standard application JWTs (access & refresh).
 3. **Automatic Account Provisioning:** New Google users are automatically provisioned in the database with their Google name and email. Existing users are logged in immediately.
-4. **Instant Test / Fallback Mode:** If no Google Client ID is configured yet, clicking the button simulates a realistic Google user authentication (`alex.morgan@gmail.com`) so the team and reviewer can test immediately.
+4. **Instant Test / Fallback Mode:** If no Google Client ID is configured yet, clicking the button simulates a realistic Google user authentication (`fixture2@example.com`) so the team and reviewer can test immediately.
 
 ---
 
@@ -44,7 +44,7 @@ API Gateway (backend/api-gateway)
   ```json
   {
     "id_token": "optional_google_jwt_token",
-    "email": "user@gmail.com",
+    "email": "fixture6@example.com",
     "name": "Alex Morgan"
   }
   ```
@@ -54,7 +54,7 @@ API Gateway (backend/api-gateway)
     "message": "Google authentication successful.",
     "user": {
       "id": "14",
-      "email": "user@gmail.com",
+      "email": "fixture6@example.com",
       "name": "Alex Morgan",
       "phone": "",
       "telegram": "",

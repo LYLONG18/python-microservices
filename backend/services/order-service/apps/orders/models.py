@@ -200,7 +200,7 @@ class DeliveryShipment(TimeStampedModel, UUIDModel):
     tracking_number = models.CharField(max_length=64, unique=True, db_index=True)
     rider_token = models.CharField(max_length=64, default=generate_order_token, blank=True)
     courier_name = models.CharField(max_length=120, default='Clothes Express Phnom Penh')
-    courier_phone = models.CharField(max_length=40, blank=True, default='+855 12 889 900')
+    courier_phone = models.CharField(max_length=40, blank=True, default='+855 00 000 106')
     driver_name = models.CharField(max_length=120, blank=True)
     driver_phone = models.CharField(max_length=40, blank=True)
     vehicle_info = models.CharField(max_length=120, blank=True, default='Motorbike Courier')

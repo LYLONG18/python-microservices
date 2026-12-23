@@ -39,10 +39,10 @@ describe("NotificationBell", () => {
           channel: "ADMIN_IN_APP",
           event_type: "NEW_ORDER_COD",
           subject: "New COD Order — CLO-20261205-AB12CD",
-          message: "Sophea ordered 2 items ($56.00).",
+          message: "Demo One ordered 2 items ($56.00).",
           is_read: false,
           created_at: new Date().toISOString(),
-          metadata: { customer_name: "Sophea", total_usd: "56.00", payment_method: "COD" },
+          metadata: { customer_name: "Demo One", total_usd: "56.00", payment_method: "COD" },
         },
       ],
     });
@@ -51,7 +51,7 @@ describe("NotificationBell", () => {
       order_number: "CLO-20261205-AB12CD",
       channel: "ADMIN_IN_APP",
       subject: "New COD Order — CLO-20261205-AB12CD",
-      message: "Sophea ordered 2 items ($56.00).",
+      message: "Demo One ordered 2 items ($56.00).",
       is_read: true,
       created_at: new Date().toISOString(),
     });

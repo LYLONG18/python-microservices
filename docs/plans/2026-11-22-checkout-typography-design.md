@@ -26,7 +26,7 @@ The existing checkout page suffered from excessive typographic clutter:
 | **Step Tag** | `Step 2 of 3` | *Removed* | Interactive 3-step visual stepper above already communicates progress. |
 | **H1 Heading** | `Delivery & Payment Details` | `Checkout` | Clean, authoritative, industry-standard header. |
 | **Header Badge** | `Cambodia Direct Delivery (Doorstep & Express)` | Compact badge: `Doorstep & Express Delivery` | Reduces header wrap on mobile; retains delivery promise. |
-| **Demo Autofill Bar** | Heavy 80px container with lengthy explainer | Compact inline pill row: `Demo Autofill: [Sophea · Phnom Penh] [Vireak · Siem Reap]` | Preserves quick-test capability without dominating customer view. |
+| **Demo Autofill Bar** | Heavy 80px container with lengthy explainer | Compact inline pill row: `Demo Autofill: [Demo One · Phnom Penh] [Demo Two · Siem Reap]` | Preserves quick-test capability without dominating customer view. |
 
 ### 2.2. Section 1: Customer Contact
 | Field | Before | Redesigned (Approach A) |
@@ -45,7 +45,7 @@ The existing checkout page suffered from excessive typographic clutter:
 | **Khan / District** | `Khan / District *` | `District / Khan *` |
 | **Sangkat / Commune** | `Sangkat / Commune` | `Commune / Sangkat (Optional)` |
 | **Street & House** | `Street & House Number *` | `Street & House Number *` (clean placeholder: `e.g. House 42, St 310`) |
-| **Landmark** | `Nearby Landmark / Building Name (helps courier find you)` + lengthy 15-word placeholder | Label: `Landmark / Building (Optional)`<br>Placeholder: `e.g. Near Brown Coffee BKK57 or Vattanac Tower` |
+| **Landmark** | `Nearby Landmark / Building Name (helps courier find you)` + lengthy 15-word placeholder | Label: `Landmark / Building (Optional)`<br>Placeholder: `e.g. Example Building 2 or Vattanac Tower` |
 
 ### 2.4. Section 3: Delivery Options
 - **Phnom Penh Express Card**:

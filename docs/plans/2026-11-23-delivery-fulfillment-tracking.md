@@ -36,8 +36,8 @@ class DeliveryModelTestCase(TestCase):
         )
         self.order = Order.objects.create(
             order_number="ORD-TEST-DEL-01",
-            customer_name="Sophea Chan",
-            customer_email="sophea@example.com",
+            customer_name="Demo One",
+            customer_email="shopperone@example.com",
             customer_phone="012345678",
             city_province="Phnom Penh",
             khan_district="Chamkarmon",
@@ -57,15 +57,15 @@ class DeliveryModelTestCase(TestCase):
             order=self.order,
             tracking_number="TRK-20261123-A1B2",
             courier_name="Clothes Express Phnom Penh",
-            courier_phone="+855 12 889 900",
+            courier_phone="+855 00 000 106",
             driver_name="Sokha V.",
-            driver_phone="+855 98 765 432",
+            driver_phone="+855 00 000 107",
             vehicle_info="Honda Dream 125 (Motorbike)",
             status="OUT_FOR_DELIVERY",
             shipping_method_code="phnom_penh_express",
             destination_city="Phnom Penh",
             destination_address="St. 310, House #42, Boeung Keng Kang I, Chamkarmon",
-            recipient_name="Sophea Chan",
+            recipient_name="Demo One",
             recipient_phone="012345678",
             origin_lat=11.5761,
             origin_lng=104.8988,
@@ -119,7 +119,7 @@ class DeliveryShipment(TimeStampedModel, UUIDModel):
     )
     tracking_number = models.CharField(max_length=64, unique=True, db_index=True)
     courier_name = models.CharField(max_length=120, default='Clothes Express Phnom Penh')
-    courier_phone = models.CharField(max_length=40, blank=True, default='+855 12 889 900')
+    courier_phone = models.CharField(max_length=40, blank=True, default='+855 00 000 106')
     driver_name = models.CharField(max_length=120, blank=True)
     driver_phone = models.CharField(max_length=40, blank=True)
     vehicle_info = models.CharField(max_length=120, blank=True, default='Motorbike Courier')
@@ -387,23 +387,23 @@ class FulfillmentService:
 
         if method_code == "phnom_penh_express":
             courier = "Clothes Express Phnom Penh (Rider)"
-            phone = "+855 12 889 900"
+            phone = "+855 00 000 106"
             driver = "Sokha V."
-            driver_phone = "+855 98 765 432"
+            driver_phone = "+855 00 000 107"
             vehicle = "Honda Dream 125 (Motorbike Courier)"
             estimate = now + timedelta(hours=3)
         elif method_code == "phnom_penh_standard":
             courier = "Clothes Standard Doorstep"
-            phone = "+855 12 889 900"
+            phone = "+855 00 000 106"
             driver = "Piseth M."
-            driver_phone = "+855 99 223 344"
+            driver_phone = "+855 00 000 108"
             vehicle = "Delivery Van"
             estimate = now + timedelta(days=1)
         else:
             courier = f"Virak Buntham Logistics (VET Express) - {order.city_province}"
-            phone = "+855 23 999 888"
+            phone = "+855 00 000 109"
             driver = "VET Provincial Dispatch"
-            driver_phone = "+855 23 999 888"
+            driver_phone = "+855 00 000 109"
             vehicle = "Provincial Cargo Truck"
             estimate = now + timedelta(days=2)
 

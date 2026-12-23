@@ -43,8 +43,8 @@ class CheckoutAndConcurrencyTestCase(TestCase):
     def test_atomic_checkout_success(self):
         """Verify checkout decrements inventory atomically, writes audit log, and creates snapshots."""
         customer_data = {
-            'name': 'Sophea Sok',
-            'email': 'sophea@example.com',
+            'name': 'Demo One Sok',
+            'email': 'shopperone@example.com',
             'phone': '012 345 678',
             'city_province': 'Phnom Penh',
             'khan_district': 'BKK',
@@ -89,8 +89,8 @@ class CheckoutAndConcurrencyTestCase(TestCase):
     def test_insufficient_stock_rollback(self):
         """Verify requesting more stock than available aborts and rolls back stock deduction."""
         customer_data = {
-            'name': 'Vireak Chan',
-            'email': 'vireak@example.com',
+            'name': 'Demo Two Chan',
+            'email': 'shoppertwo@example.com',
             'phone': '098 765 432',
             'city_province': 'Siem Reap',
             'street_address': 'Wat Bo Road',

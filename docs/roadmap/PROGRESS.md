@@ -1,10 +1,10 @@
 # Implementation tracker
 
-PLAN-001 covers the audit and planning handoff. It is separate from these 98 pending tasks. Start with BASE-001. Within each group follow prerequisites, not number order. Update this table and the linked task in the same PR. Only mark complete after verified integration into development.
+PLAN-001 covers the audit and planning handoff. It is separate from these 98 tasks. Start with BASE-001. Within each group follow prerequisites, not number order. Update this table and the linked task in the same PR. Only mark complete after verified integration into development.
 
 | ID | Deliverable | Priority | Requires | Status |
 |---|---|---|---|---|
-| [BASE-001](tasks/BASE-001.md) | Public import review | P0 | None | Pending |
+| [BASE-001](tasks/BASE-001.md) | Public import review | P0 | None | Ready for merge |
 | [BASE-002](tasks/BASE-002.md) | Bootstrap development | P0 | BASE-001 | Pending |
 | [BASE-003](tasks/BASE-003.md) | Reproducible tooling | P0 | BASE-002 | Pending |
 | [BASE-004](tasks/BASE-004.md) | Configuration drift | P0 | BASE-003 | Pending |

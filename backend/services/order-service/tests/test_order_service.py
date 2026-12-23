@@ -145,7 +145,7 @@ class TestOrderService:
         payload = {
             "name": "Tax Rate Customer",
             "email": "tax@example.com",
-            "phone": "012334455",
+            "phone": "000000011",
             "city_province": "Phnom Penh",
             "street_address": "Street 2004",
             "shipping_method": "phnom_penh_express",
@@ -552,11 +552,11 @@ class TestOrderService:
         res = api_client.post(
             '/api/v1/orders/checkout/',
             {
-                "name": "Sophea",
-                "email": "sophea@example.com",
+                "name": "Demo One",
+                "email": "shopperone@example.com",
                 "phone": "098765432",
                 "city_province": "Siem Reap",
-                "street_address": "Wat Bo Rd",
+                "street_address": "Sample Street",
                 "shipping_method": "phnom_penh_express",
                 "payment_method": "KHQR",
                 "items": [{"variant_id": 11, "quantity": 2}],
@@ -576,8 +576,8 @@ class TestOrderService:
     ):
         order = Order.objects.create(
             order_number="CLO-20261205-PAID01",
-            customer_name="Vireak",
-            customer_email="vireak@example.com",
+            customer_name="Demo Two",
+            customer_email="shoppertwo@example.com",
             customer_phone="012555666",
             city_province="Phnom Penh",
             street_address="St 63",
