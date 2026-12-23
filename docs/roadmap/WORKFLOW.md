@@ -2,9 +2,9 @@
 
 **PLAN-001** covers environment setup, audit and roadmap. Local baseline db825d7 contains the supplied source snapshot. The planning branch is feat/PLAN-001-project-roadmap. No environment values belong in Git. The destination is [LYLONG18/python-microservices](https://github.com/LYLONG18/python-microservices), public and empty at discovery.
 
-## Bootstrap
+## Current repository
 
-Review the local root before publication. If any sensitive examples require replacement, prepare a clean initial tree with no sensitive parent before uploading. Merely deleting a file in a later commit leaves the old version public. Keep corrections on dedicated local branches and preserve the working source. Use owner authentication without sharing a token in chat. Confirm the remote is still empty before first push. Create development as the first remote branch, then push the tested planning branch and open a PR into development. Document local bootstrap work and verify the resulting remote tree. Stop for unexpected remote commits. Never force push or create, push to or merge main. The owner handles main.
+The [bootstrap record](tasks/BASE-002.md) documents the initial publication and verification. Start new work from origin/development. Preserve the existing history. Never publish local backup branches or use a blanket push. Only the owner handles main. The cleanup applies to the current development files and does not remove older copies.
 
 ## Each task
 

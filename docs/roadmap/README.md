@@ -1,6 +1,6 @@
 # Delivery plan
 
-**First action** — [BASE-001 · public import review](tasks/BASE-001.md). The existing source is a local snapshot on development. Publishing to a public repository needs a clean import and functioning Git authentication. [PLAN-001](WORKFLOW.md) covers this planning package separately from the backlog.
+**Next task** — [BASE-003 · reproducible tooling](tasks/BASE-003.md). The [import review](tasks/BASE-001.md) and [development bootstrap](tasks/BASE-002.md) are complete for the current tree. Use [the tracker](PROGRESS.md) for dependencies and delivery records.
 
 ## Milestones and exit conditions
 

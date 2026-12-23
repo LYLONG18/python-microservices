@@ -1,6 +1,6 @@
 # BASE-001 · Public import review
 
-P0 · Ready for review · Current files only
+P0 · Completed · Current files only
 
 [Tracker](../PROGRESS.md) · [Workflow](../WORKFLOW.md)
 
@@ -31,4 +31,4 @@ Changing fixtures does not migrate existing databases, browser storage or old cl
 |---|---|
 | Local snapshot | local/BASE-001-clean-snapshot (8ba0062), separate from the PR branch |
 | Verification | 214 passed (120 Django, 4 Python shared, 72 frontend, 18 map). User and order system checks passed without migration drift. No hosted CI for this candidate |
-| PR and remote integration | Target development using the original ancestry. Revert the PR only after reviewing the contact information it would restore. |
+| PR and remote integration | [PR 2](https://github.com/LYLONG18/python-microservices/pull/2) merged 576d566 into development as fe72e93 after frontend, backend and security checks passed. Revert the PR only after reviewing the contact information it would restore. |
