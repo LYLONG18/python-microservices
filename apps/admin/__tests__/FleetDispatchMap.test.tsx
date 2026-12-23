@@ -152,7 +152,7 @@ function makeCourier(overrides: Partial<CourierData> = {}): CourierData {
     id: "cour-001",
     courierId: "CR-082",
     name: "Sokha Chan",
-    phone: "+855 12 345 678",
+    phone: "+855 00 000 101",
     vehicleType: "SCOOTER",
     plateNumber: "1AB-2345",
     batteryPercent: 88,

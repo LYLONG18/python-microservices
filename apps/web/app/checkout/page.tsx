@@ -339,14 +339,14 @@ export default function CheckoutPage() {
             onClick={() => handleApplyDemoProfile(0)}
             className="border border-border bg-canvas px-2.5 py-1 text-[11px] text-ink hover:border-ink transition-colors cursor-pointer"
           >
-            Sophea · Phnom Penh
+            Demo One · Phnom Penh
           </button>
           <button
             type="button"
             onClick={() => handleApplyDemoProfile(1)}
             className="border border-border bg-canvas px-2.5 py-1 text-[11px] text-ink hover:border-ink transition-colors cursor-pointer"
           >
-            Vireak · Siem Reap
+            Demo Two · Siem Reap
           </button>
           {!user && (
             <Link
@@ -388,7 +388,7 @@ export default function CheckoutPage() {
                   value={formData.name}
                   onChange={(e) => handleChange("name", e.target.value)}
                   onBlur={() => handleBlur("name")}
-                  placeholder="e.g. Sophea Chan"
+                  placeholder="e.g. Demo One"
                   className={`w-full border bg-paper px-3.5 py-2.5 text-xs text-ink placeholder:text-ink-soft/40 focus:outline-none ${
                     touched.name && errors.name ? "border-ctrl-red" : "border-border focus:border-ink"
                   }`}
@@ -428,7 +428,7 @@ export default function CheckoutPage() {
                     type="text"
                     value={formData.telegram || ""}
                     onChange={(e) => handleChange("telegram", e.target.value)}
-                    placeholder="e.g. @sopheachan or 012 345 678"
+                    placeholder="e.g. demo-contact-2 or 012 345 678"
                     className="w-full border border-border bg-paper px-3.5 py-2.5 text-xs text-ink placeholder:text-ink-soft/40 focus:border-ink focus:outline-none"
                   />
                 </div>
@@ -534,7 +534,7 @@ export default function CheckoutPage() {
                     value={formData.streetAddress}
                     onChange={(e) => handleChange("streetAddress", e.target.value)}
                     onBlur={() => handleBlur("streetAddress")}
-                    placeholder="e.g. House #42, Street 310"
+                    placeholder="e.g. 2 Sample Street"
                     className={`w-full border bg-paper px-3.5 py-2.5 text-xs text-ink placeholder:text-ink-soft/40 focus:outline-none ${
                       touched.streetAddress && errors.streetAddress ? "border-ctrl-red" : "border-border focus:border-ink"
                     }`}
@@ -553,7 +553,7 @@ export default function CheckoutPage() {
                   type="text"
                   value={formData.landmark || ""}
                   onChange={(e) => handleChange("landmark", e.target.value)}
-                  placeholder="e.g. Near Brown Coffee BKK57 or Vattanac Tower"
+                  placeholder="e.g. Example Building 2 or Vattanac Tower"
                   className="w-full border border-border bg-paper px-3.5 py-2.5 text-xs text-ink placeholder:text-ink-soft/40 focus:border-ink focus:outline-none"
                 />
               </div>

@@ -701,7 +701,7 @@ def test_internal_notification_deduplicates_by_idempotency_key(api_client):
         "idempotency_key": "admin-inapp:NEW_ORDER_COD:11111111-1111-1111-1111-111111111111",  # gitleaks:allow
         "recipient": "admin-dashboard",
         "subject": "New COD Order CLO-20261205-AB12CD",
-        "message": "Sophea ordered 2 items ($56.00).",
+        "message": "Demo One ordered 2 items ($56.00).",
         "metadata": {"total_usd": "56.00", "payment_method": "COD"},
     }
     headers = {"HTTP_X_INTERNAL_SERVICE_KEY": "ec-internal-shared-secret-key-2026"}  # gitleaks:allow
@@ -952,10 +952,10 @@ describe("NotificationBell", () => {
           channel: "ADMIN_IN_APP",
           event_type: "NEW_ORDER_COD",
           subject: "New COD Order — CLO-20261205-AB12CD",
-          message: "Sophea ordered 2 items ($56.00).",
+          message: "Demo One ordered 2 items ($56.00).",
           is_read: false,
           created_at: new Date().toISOString(),
-          metadata: { customer_name: "Sophea", total_usd: "56.00", payment_method: "COD" },
+          metadata: { customer_name: "Demo One", total_usd: "56.00", payment_method: "COD" },
         },
       ],
       count: 1,

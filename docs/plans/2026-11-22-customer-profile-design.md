@@ -19,7 +19,7 @@ Deliver a luxury, clutter-free customer account profile experience for `ec-onlin
    - **Security** (Change password, active session info, logout)
 2. **Cambodia E-Commerce Localization:** First-class fields for phone numbers (`012...` / `+855...`), Telegram username (`@username`), and granular Cambodia address hierarchy (City/Province, Khan/District, Sangkat/Commune, Landmark).
 3. **Dual Currency & Payment Context:** Displays pricing in USD ($) and approximate KHR (៛), showing payment badges for **Bakong KHQR** and **Cash on Delivery**.
-4. **Resilient Backend Integration:** Direct integration with `user-service` and `order-service` via API Gateway, with graceful fallback to `AuthContext` demo state (`Sophea Chan`) when running offline or without an active microservice cluster.
+4. **Resilient Backend Integration:** Direct integration with `user-service` and `order-service` via API Gateway, with graceful fallback to `AuthContext` demo state (`Demo One`) when running offline or without an active microservice cluster.
 
 ---
 
@@ -50,8 +50,8 @@ ec-online-shop/
 - `id`: string
 - `name`: string (First Name + Last Name)
 - `email`: string (read-only primary identifier)
-- `phone`: string (e.g. `012889977`)
-- `telegram`: string (e.g. `@sopheachan`)
+- `phone`: string (e.g. `000000002`)
+- `telegram`: string (e.g. `demo-contact-2`)
 - `memberSince`: string / date
 
 ### Cambodia Address (`CustomerAddress`)
@@ -62,8 +62,8 @@ ec-online-shop/
 - `city_province`: string (e.g., "Phnom Penh", "Siem Reap")
 - `khan_district`: string (e.g., "Chamkarmon", "Daun Penh")
 - `sangkat_commune`: string (e.g., "Boeung Keng Kang 1")
-- `street_address`: string (e.g., "House #42, Street 310")
-- `landmark`: string (e.g., "Near Brown Coffee BKK57")
+- `street_address`: string (e.g., "2 Sample Street")
+- `landmark`: string (e.g., "Example Building 2")
 - `is_default`: boolean
 
 ### Order Summary Item (`Order`)

@@ -221,7 +221,7 @@ function LoginForm() {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Sophea Chan"
+                placeholder="e.g. Demo One"
                 className="w-full border border-border bg-canvas px-3.5 py-2.5 text-xs text-ink placeholder:text-ink-soft/50 focus:border-ink focus:outline-none"
               />
             </div>
@@ -235,7 +235,7 @@ function LoginForm() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="e.g. sophea.chan@gmail.com"
+              placeholder="e.g. shopper.one@example.com"
               className="w-full border border-border bg-canvas px-3.5 py-2.5 text-xs text-ink placeholder:text-ink-soft/50 focus:border-ink focus:outline-none"
             />
           </div>

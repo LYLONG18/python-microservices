@@ -85,13 +85,13 @@ export default function AddressBookTab({ user, onUpdateUser }: AddressBookTabPro
           const initialAddr: SavedAddress = {
             id: "addr-default-1",
             fullName: user.name || "Customer",
-            phone: user.phone || "012889977",
+            phone: user.phone || "000000002",
             telegram: user.telegram || "",
             cityProvince: user.address?.cityProvince || "Phnom Penh",
             khanDistrict: user.address?.khanDistrict || "Chamkarmon",
             sangkatCommune: user.address?.sangkatCommune || "Boeung Keng Kang 1 (BKK1)",
-            streetAddress: user.address?.streetAddress || "House #42, Street 310",
-            landmark: user.address?.landmark || "Near Brown Coffee BKK57",
+            streetAddress: user.address?.streetAddress || "2 Sample Street",
+            landmark: user.address?.landmark || "Example Building 2",
             isDefault: true,
           };
           setAddresses([initialAddr]);
@@ -482,7 +482,7 @@ export default function AddressBookTab({ user, onUpdateUser }: AddressBookTabPro
                   required
                   value={streetAddress}
                   onChange={(e) => setStreetAddress(e.target.value)}
-                  placeholder="e.g. House #42, Street 310"
+                  placeholder="e.g. 2 Sample Street"
                   className="w-full border border-border bg-backdrop px-3 py-2 text-xs text-ink focus:border-ink focus:outline-hidden"
                 />
               </div>
@@ -495,7 +495,7 @@ export default function AddressBookTab({ user, onUpdateUser }: AddressBookTabPro
                   type="text"
                   value={landmark}
                   onChange={(e) => setLandmark(e.target.value)}
-                  placeholder="e.g. Near Brown Coffee BKK57 / Opposite Pharmacy"
+                  placeholder="e.g. Example Building 2 / Opposite Pharmacy"
                   className="w-full border border-border bg-backdrop px-3 py-2 text-xs text-ink focus:border-ink focus:outline-hidden"
                 />
                 <p className="text-[10px] text-ink-soft mt-1">

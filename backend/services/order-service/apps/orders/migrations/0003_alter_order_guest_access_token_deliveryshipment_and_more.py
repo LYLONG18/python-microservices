@@ -28,7 +28,7 @@ class Migration(migrations.Migration):
                 ('id', models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
                 ('tracking_number', models.CharField(db_index=True, max_length=64, unique=True)),
                 ('courier_name', models.CharField(default='Clothes Express Phnom Penh', max_length=120)),
-                ('courier_phone', models.CharField(blank=True, default='+855 12 889 900', max_length=40)),
+                ('courier_phone', models.CharField(blank=True, default='+855 00 000 106', max_length=40)),
                 ('driver_name', models.CharField(blank=True, max_length=120)),
                 ('driver_phone', models.CharField(blank=True, max_length=40)),
                 ('vehicle_info', models.CharField(blank=True, default='Motorbike Courier', max_length=120)),

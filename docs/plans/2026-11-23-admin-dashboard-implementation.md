@@ -150,12 +150,12 @@ class AdminAuthTestCase(TestCase):
     def setUp(self):
         self.client = APIClient()
         self.admin = User.objects.create_superuser(
-            email="admin@clothes.ec",
+            email="admin@example.com",
             username="ec_admin",
             password="AdminPassword123!"
         )
         self.customer = User.objects.create_user(
-            email="user@clothes.ec",
+            email="fixture7@example.com",
             username="ec_user",
             password="UserPassword123!"
         )
@@ -173,7 +173,7 @@ class AdminAuthTestCase(TestCase):
 
     def test_admin_login_endpoint_rejects_non_staff(self):
         res = self.client.post('/api/v1/auth/admin/login/', {
-            "email": "user@clothes.ec",
+            "email": "fixture7@example.com",
             "password": "UserPassword123!"
         })
         self.assertEqual(res.status_code, status.HTTP_403_FORBIDDEN)
@@ -822,7 +822,7 @@ git commit -m "test(admin): add end-to-end admin verification pipeline and test 
    ```
 
 ### Manual Verification Flow
-1. **Admin Login:** Navigate to `http://localhost:3001/login`, log in with staff credentials (`admin@clothes.ec`). Confirm customer credentials cannot log in.
+1. **Admin Login:** Navigate to `http://localhost:3001/login`, log in with staff credentials (`admin@example.com`). Confirm customer credentials cannot log in.
 2. **Stock Adjustment:** Navigate to `http://localhost:3001/inventory`, pick variant `CLS-WHT-M`, add 10 units with note "Manual Restock". Confirm stock changes from 15 to 25 and appears in `/inventory/movements`.
 3. **Order Processing:** Place an order on storefront `http://localhost:3000`. Switch to `http://localhost:3001/orders`, locate the new order, click into details, and progress its status to `PROCESSING` and `SHIPPED`. Confirm storefront tracking updates in real time.
 4. **Product Creation:** Navigate to `http://localhost:3001/products/new`, create a new item with 2 variants. Verify it appears on both admin table and storefront catalog.

@@ -23,7 +23,7 @@ export function validateCustomer(data: CheckoutFormState): { isValid: boolean; e
   if (!cleanPhone) {
     errors.phone = "Phone number is required for courier delivery.";
   } else if (!isCambodianPhone) {
-    errors.phone = "Enter a valid phone number (e.g., 012 345 678 or +855 12 345 678).";
+    errors.phone = "Enter a valid phone number (e.g., 012 345 678 or +855 XX XXX XXX).";
   }
 
   // 3. Email (optional or valid format if provided)

@@ -122,7 +122,7 @@ class TestUserService:
             "khan_district": "Daun Penh",
             "sangkat_commune": "Phsar Thmey 1",
             "street_address": "Street 128, House #14",
-            "landmark": "Near Central Market",
+            "landmark": "Example Building 1",
             "is_default": True
         }
         response = client.post('/api/v1/addresses/', address_payload, format='json')

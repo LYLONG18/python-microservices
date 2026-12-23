@@ -82,7 +82,7 @@ function ProfileContent() {
               onClick={() => loginWithDemo(0)}
               className="w-full border border-border bg-paper text-ink py-2.5 text-xs font-medium hover:bg-surface hover:border-ink transition-colors"
             >
-              Quick Test: Sign in as Sophea Chan (Demo)
+              Quick Test: Sign in as Demo One (Demo)
             </button>
           </div>
 

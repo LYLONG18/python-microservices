@@ -9,7 +9,7 @@ export default function AdminLoginPage() {
   const router = useRouter();
   const { login, isAuthenticated, user, isLoading } = useAdminAuth();
 
-  const [email, setEmail] = useState("admin@clothes.ec");
+  const [email, setEmail] = useState("admin@example.com");
   const [password, setPassword] = useState("AdminPassword123!");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -75,7 +75,7 @@ export default function AdminLoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@clothes.ec"
+                placeholder="admin@example.com"
                 className="w-full rounded-lg border border-white/10 bg-black/40 py-2 pl-9 pr-3 text-sm text-white placeholder-neutral-500 transition focus:border-brand-terracotta focus:outline-none focus:ring-1 focus:ring-brand-terracotta"
               />
             </div>

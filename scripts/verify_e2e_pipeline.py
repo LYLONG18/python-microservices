@@ -5,7 +5,7 @@ GATEWAY = 'http://localhost/api/v1'
 def run_test():
     print('=== 1. TEST LOGIN ===')
     login_res = requests.post(f'{GATEWAY}/auth/login/', json={
-        'email': 'sophea.chan@gmail.com',
+        'email': 'shopper.one@example.com',
         'password': 'Password123!'
     })
     assert login_res.status_code == 200, f'Login failed: {login_res.text}'
@@ -39,11 +39,11 @@ def run_test():
 
     print('\n=== 3. TEST ORDER CHECKOUT ===')
     checkout_payload = {
-        'name': user.get('username') or 'Sophea Chan',
+        'name': user.get('username') or 'Demo One',
         'email': user['email'],
         'phone': user['phone'],
         'city_province': 'Phnom Penh',
-        'street_address': 'House #42, Street 310',
+        'street_address': 'Sample Street',
         'shipping_method': 'phnom_penh_express',
         'payment_method': 'KHQR',
         'items': [{
@@ -100,11 +100,11 @@ def run_test():
 
     print('\n=== 7. TEST PROVINCIAL SHIPPING & EXPRESS RATES ===')
     prov_res = requests.post(f'{GATEWAY}/orders/checkout/', json={
-        'name': 'Vireak Roth',
-        'email': 'vireak.roth@outlook.com',
-        'phone': '098554433',
+        'name': 'Demo Two',
+        'email': 'shopper.two@example.com',
+        'phone': '000000003',
         'city_province': 'Siem Reap',
-        'street_address': 'St. 07, Wat Bo Village',
+        'street_address': 'Sample Street',
         'shipping_method': 'provincial',
         'payment_method': 'KHQR',
         'items': [{

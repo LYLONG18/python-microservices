@@ -21,7 +21,7 @@ Verify current header text and demo autofill container structure.
 - Remove `<span className="type-label text-xs uppercase tracking-widest text-ink-soft block">Step 2 of 3</span>`.
 - Simplify H1 from `Delivery & Payment Details` to `Checkout`.
 - Streamline right header tag to a clean badge: `Doorstep & Express Delivery`.
-- Refactor the 80px demo container into a compact inline pill bar `Demo Autofill: [Sophea · Phnom Penh] [Vireak · Siem Reap]`.
+- Refactor the 80px demo container into a compact inline pill bar `Demo Autofill: [Demo One · Phnom Penh] [Demo Two · Siem Reap]`.
 
 **Step 3: Verification**
 Verify with `npm --prefix ec-online-shop run lint`.

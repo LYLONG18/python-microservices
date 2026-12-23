@@ -24,9 +24,9 @@ class TestAdminOrders:
     def test_admin_list_orders_and_filters(self, api_client, shipping_method):
         Order.objects.create(
             order_number="ORD-TEST-001",
-            customer_name="Sophea Chan",
-            customer_email="sophea@example.com",
-            customer_phone="012889900",
+            customer_name="Demo One",
+            customer_email="shopperone@example.com",
+            customer_phone="000000110",
             city_province="Phnom Penh",
             street_address="St 310",
             shipping_method=shipping_method,
@@ -39,9 +39,9 @@ class TestAdminOrders:
         )
         Order.objects.create(
             order_number="ORD-TEST-002",
-            customer_name="Vireak Roth",
-            customer_email="vireak@example.com",
-            customer_phone="098554433",
+            customer_name="Demo Two",
+            customer_email="shoppertwo@example.com",
+            customer_phone="000000003",
             city_province="Siem Reap",
             street_address="St 07",
             shipping_method=shipping_method,
@@ -66,7 +66,7 @@ class TestAdminOrders:
         assert res_pending.json()["results"][0]["order_number"] == "ORD-TEST-001"
 
         # 3. Search by customer
-        res_search = api_client.get('/api/v1/orders/admin/?search=Vireak')
+        res_search = api_client.get('/api/v1/orders/admin/?search=shoppertwo')
         assert res_search.status_code == status.HTTP_200_OK
         assert res_search.json()["count"] == 1
         assert res_search.json()["results"][0]["order_number"] == "ORD-TEST-002"

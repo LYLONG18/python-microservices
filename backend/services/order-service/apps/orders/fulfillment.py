@@ -90,23 +90,23 @@ class FulfillmentService:
 
         if method_code == "phnom_penh_express":
             courier = "Clothes Express Phnom Penh (Rider)"
-            phone = "+855 12 889 900"
+            phone = "+855 00 000 106"
             driver = "Sokha V."
-            driver_phone = "+855 98 765 432"
+            driver_phone = "+855 00 000 107"
             vehicle = "Honda Dream 125 (Motorbike Courier)"
             estimate = now + timedelta(hours=3)
         elif method_code == "phnom_penh_standard":
             courier = "Clothes Standard Doorstep"
-            phone = "+855 12 889 900"
+            phone = "+855 00 000 106"
             driver = "Piseth M."
-            driver_phone = "+855 99 223 344"
+            driver_phone = "+855 00 000 108"
             vehicle = "Delivery Van"
             estimate = now + timedelta(days=1)
         else:
             courier = f"Virak Buntham Logistics (VET Express) - {order.city_province}"
-            phone = "+855 23 999 888"
+            phone = "+855 00 000 109"
             driver = "VET Provincial Dispatch"
-            driver_phone = "+855 23 999 888"
+            driver_phone = "+855 00 000 109"
             vehicle = "Provincial Cargo Truck"
             estimate = now + timedelta(days=2)
 
