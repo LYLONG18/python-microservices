@@ -1,6 +1,6 @@
 # BASE-005 · Service ownership
 
-P0 · Ready for merge · [Tracker](../PROGRESS.md) · [Workflow](../WORKFLOW.md)
+P0 · Completed · [Tracker](../PROGRESS.md) · [Workflow](../WORKFLOW.md)
 
 ## Prerequisites
 
@@ -34,4 +34,4 @@ Suggested branch `feat/BASE-005-service-ownership`
 | Tests and artifacts | Run `python scripts/check_service_ownership.py` with the backend test environment. All 20 legacy paths and 27 method pairs resolved, notification routes passed and 26 catalog entries matched. No live traffic or database snapshot was available. |
 | Changed files and rollback | Revert the matrix, tracker, task notes, README and offline checker. No runtime changes. |
 | Commit and PR | feat/BASE-005-service-ownership into development |
-| CI and development merge | Pending |
+| CI and development merge | All three workflows passed. [PR 6](https://github.com/LYLONG18/python-microservices/pull/6) merged as 4ae19d7. Post-merge route check passed. |
