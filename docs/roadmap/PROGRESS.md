@@ -6,7 +6,7 @@ PLAN-001 covers the audit and planning handoff. It is separate from these 98 tas
 |---|---|---|---|---|
 | [BASE-001](tasks/BASE-001.md) | Public import review | P0 | None | Completed · [PR 2](https://github.com/LYLONG18/python-microservices/pull/2) |
 | [BASE-002](tasks/BASE-002.md) | Bootstrap development | P0 | BASE-001 | Completed · [PR 1](https://github.com/LYLONG18/python-microservices/pull/1) |
-| [BASE-003](tasks/BASE-003.md) | Reproducible tooling | P0 | BASE-002 | Pending |
+| [BASE-003](tasks/BASE-003.md) | Reproducible tooling | P0 | BASE-002 | Ready for merge |
 | [BASE-004](tasks/BASE-004.md) | Configuration drift | P0 | BASE-003 | Pending |
 | [BASE-005](tasks/BASE-005.md) | Service ownership | P0 | BASE-003 | Pending |
 | [BASE-006](tasks/BASE-006.md) | Local smoke baseline | P0 | BASE-004 | Pending |
