@@ -7,6 +7,25 @@ on:
     branches: [ development, main ]
 
 jobs:
+  branch-checks:
+    name: PR workflow coverage
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: '.python-version'
+      - run: 'python -m pip install PyYAML==6.0.3 --only-binary=:all:'
+      - name: BASE-007 temporary negative fixture
+        if: github.event_name == 'pull_request'
+        run: |
+          sed -i '/^  pull_request:/,$ s/development, //g' .github/workflows/build-images.yml
+      - run: python scripts/test_branch_checks.py
+
   test-services:
     name: Run Unit & API Tests
     runs-on: ubuntu-latest

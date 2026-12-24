@@ -1,6 +1,6 @@
 # BASE-006 · Local smoke baseline
 
-P0 · Testing · [Tracker](../PROGRESS.md) · [Workflow](../WORKFLOW.md)
+P0 · Completed · [Tracker](../PROGRESS.md) · [Workflow](../WORKFLOW.md)
 
 ## Prerequisites
 
@@ -10,14 +10,14 @@ P0 · Testing · [Tracker](../PROGRESS.md) · [Workflow](../WORKFLOW.md)
 
 Use the pinned backend Python environment, Git and Docker Compose with support for !reset and up --wait. Run from the repository root.
 
-- [ ] Start isolated Postgres and Compose, migrate, seed disposable users and inventory, then probe through Nginx.
+- [x] Start isolated Postgres and Compose, migrate, seed disposable users and inventory, then probe through Nginx.
 - [x] Check the affected callers and document behavior changes or rollback steps.
 
 ## Acceptance and tests
 
-- [ ] All nine containers respond and a synthetic guest can add an available variant without a payment.
-- [ ] Review the staged diff, scan secrets and reproduce from a clean checkout.
-- [ ] Record commands, outcomes and failures before pushing. Follow the bootstrap exception for BASE-001 and BASE-002.
+- [x] All nine containers respond and a synthetic guest can add an available variant without a payment.
+- [x] Review the staged diff, scan secrets and reproduce from a clean checkout.
+- [x] Record commands, outcomes and failures before pushing. Follow the bootstrap exception for BASE-001 and BASE-002.
 
 ## Reproduction and rollback
 
@@ -38,4 +38,4 @@ Suggested branch `feat/BASE-006-local-smoke-baseline`
 | Tests and artifacts | Django guest flow and nine-service configuration passed. The first export exceeded Windows path limits, fixed by using the repository cache. Clean export passed the guest check. Eight negative isolation checks rejected unsafe or incomplete configurations. The local Kustomize overlay rendered 25 resources. Both Docker engine pipes remain unavailable from the session after Desktop startup. Owner approved the [GitHub Actions smoke test](../../../.github/workflows/compose-smoke.yml) as the live gate. Require a successful run on the PR head before merging. |
 | Changed files and rollback | Three scripts, PR workflow and roadmap records. See reproduction steps above. |
 | Commit and PR | feat/BASE-006-local-smoke-baseline into development |
-| CI and development merge | Pending |
+| CI and development merge | [Live smoke](https://github.com/LYLONG18/python-microservices/actions/runs/51489703651) passed with nine ready services, five migration checks, isolated carts and empty payment tables. [PR 7](https://github.com/LYLONG18/python-microservices/pull/7) merged as 3750d84. |
