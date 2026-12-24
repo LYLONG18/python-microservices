@@ -1,6 +1,6 @@
 # BASE-004 · Configuration drift
 
-P0 · Ready for merge · [Tracker](../PROGRESS.md) · [Workflow](../WORKFLOW.md)
+P0 · Completed · [Tracker](../PROGRESS.md) · [Workflow](../WORKFLOW.md)
 
 ## Prerequisites
 
@@ -28,4 +28,4 @@ Suggested branch `feat/BASE-004-configuration-drift`
 | Tests and artifacts | 122 Django tests, 62 web tests and two configuration tests passed. Compose rendered nine services and the local overlay rendered 25 resources. Five service checks passed without migration drift. Storefront production build passed using catalog fallback because the local gateway was offline. External integrations remain unverified. |
 | Changed files and rollback | [Provider and deployment settings](../ENVIRONMENT.md) cover examples, build arguments, runtime checks and rollback. Legacy Django stays outside this contract. |
 | Commit and PR | feat/BASE-004-configuration-drift into development |
-| CI and development merge | Pending |
+| CI and development merge | [PR 5](https://github.com/LYLONG18/python-microservices/pull/5) merged as cfea368 |

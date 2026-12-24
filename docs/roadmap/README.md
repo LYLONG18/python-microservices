@@ -2,6 +2,8 @@
 
 Use [the task tracker](PROGRESS.md) to choose the next open task. Follow [the setup guide](ENVIRONMENT.md) for pinned dependencies and configuration checks.
 
+See the [service ownership and rollback matrix](SERVICE_OWNERSHIP.md) before changing legacy callers.
+
 ## Milestones and exit conditions
 
 | Milestone | Work | Exit |
