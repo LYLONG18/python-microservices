@@ -70,3 +70,28 @@ Change tool versions in their version files or the root packageManager field. Ke
 ```sh
 uv pip compile backend/requirements-test.in --python 3.12.16 --universal --no-header --no-annotate -o backend/requirements-test.lock
 ```
+
+## BASE-004 · Configuration checks
+
+Use the examples as a list of keys. Keep actual credentials in ignored files or a secret manager. Existing local files take precedence over examples. The five microservices each load their own settings and ship in separate Docker build contexts. Run `python -m unittest scripts.test_environment` from the repository root with the locked test dependencies. The backend workflow runs this check once in the user-service job and exercises all five settings modules without loading local credentials.
+
+| Feature | Server or service | Browser build settings | When blank |
+|---|---|---|---|
+| Google login | GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in user-service | NEXT_PUBLIC_GOOGLE_CLIENT_ID in web must match the server ID | No Google button or SDK without the public ID. Missing server credentials reject the corresponding flow with 503 |
+| Site verification | None | NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION in web | No verification value |
+| Delivery map | OSRM_BASE_URL in web controls server-side routing | NEXT_PUBLIC_MAP_STYLE_URL for web and NEXT_PUBLIC_ADMIN_MAP_STYLE_URL for staff | Existing map and route defaults apply, including the public OSRM endpoint. Use approved endpoints before handling live addresses |
+| Email | SMTP_HOST, SMTP_PORT, SMTP_USER and SMTP_PASSWORD in notification-service | None | Missing username or password keeps delivery simulated |
+| Telegram | TELEGRAM_BOT_TOKEN and optional TELEGRAM_CHAT_ID in notification-service | None | No token means no external send. Without a chat override the recipient supplies the destination |
+
+Set the corresponding keys in infrastructure/docker/.env for Compose. Rebuild both Next images after changing public variables. Never put provider secrets in NEXT_PUBLIC fields. For host development the OAuth callback is http://localhost:3000/auth/callback/google. An unavailable Google login no longer creates a local fallback session. The separate demo profile feature is unchanged.
+
+### Deployment boundary
+
+Use APP_ENV=development for local Compose. The Kubernetes local overlay sets APP_ENV=local explicitly. Do not deploy either configuration to production. For staging or production set APP_ENV to staging or production on each Django process, including migration jobs. Without an explicit environment, debug-off Django settings use production checks. The legacy backend remains outside this contract.
+
+- Set DJANGO_DEBUG=False, CORS_ALLOW_ALL_ORIGINS=False and list explicit DJANGO_ALLOWED_HOSTS. Wildcards and empty lists fail startup.
+- Set DB_HOST, DB_NAME, DB_USER and a fresh DB_PASSWORD of at least 16 characters. The bundled local role passwords are rejected.
+- Supply three distinct random keys of at least 32 characters each. DJANGO_SECRET_KEY belongs to one service. JWT_SECRET_KEY and INTERNAL_SERVICE_KEY must agree across services. Generate these outside Git and never reuse example values.
+- Keep ALLOW_DEMO_PAYMENT_VERIFICATION and NEXT_PUBLIC_ALLOW_DEMO_PAYMENT false. The payment service rejects server-side demo verification in staging and production. No provider credentials are supplied here.
+
+To roll back, restore the prior image and matching environment together. Keep real credentials out of version control. Recheck Google sign-in behavior before exposing an older build.

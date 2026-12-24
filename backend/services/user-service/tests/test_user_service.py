@@ -152,6 +152,13 @@ class TestUserService:
         assert len(defaults) == 1
         assert defaults[0]['full_name'] == "Sokha Office"
 
+    def test_unconfigured_google_is_unavailable(self, api_client, monkeypatch):
+        monkeypatch.setenv("GOOGLE_CLIENT_ID", "")
+        monkeypatch.setenv("GOOGLE_CLIENT_SECRET", "")
+        for payload in ({"code": "unused"}, {"id_token": "unused"}):
+            response = api_client.post("/api/v1/auth/google/", payload, format="json")
+            assert response.status_code == status.HTTP_503_SERVICE_UNAVAILABLE
+
     def test_google_auth_rejects_raw_email_without_token(self, api_client, create_user):
         create_user(email="victim@example.com", username="victim")
         response = api_client.post(

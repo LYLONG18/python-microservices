@@ -38,6 +38,10 @@ jobs:
           python -m pip install -c backend/requirements-test.lock -r "backend/${{ matrix.service }}/requirements.txt" pytest pytest-django
           python -m pip check
 
+      - name: Validate configuration templates and production settings
+        if: matrix.service == 'services/user-service'
+        run: python -m unittest scripts.test_environment
+
       - name: Check Pending Django Migrations
         if: startsWith(matrix.service, 'services/')
         working-directory: backend/${{ matrix.service }}

@@ -5,6 +5,8 @@ import os
 import sys
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 is_test = 'test' in sys.argv or 'pytest' in sys.modules or os.environ.get('TESTING') == 'True'
 
@@ -139,3 +141,21 @@ INTERNAL_SERVICE_KEY = os.environ.get(
     'INTERNAL_SERVICE_KEY',
     'ec-internal-shared-secret-key-2026' if (DEBUG or is_test) else '',
 )
+
+# Each service ships as an isolated image. Keep this contract covered by scripts/test_environment.py.
+APP_ENV = os.environ.get("APP_ENV", "development" if DEBUG else "production").strip().lower()
+if APP_ENV not in {"development", "local", "staging", "production"}:
+    raise ImproperlyConfigured("Invalid APP_ENV")
+if APP_ENV in {"staging", "production"}:
+    if DEBUG or not ALLOWED_HOSTS or "*" in ALLOWED_HOSTS or CORS_ALLOW_ALL_ORIGINS:
+        raise ImproperlyConfigured("Disable debug and unrestricted hosts or origins")
+    if not (DB_HOST.strip() and DB_USER.strip() and DB_NAME.strip()) or len(DB_PASSWORD.strip()) < 16 or DB_PASSWORD.strip().endswith("_password"):
+        raise ImproperlyConfigured("Explicit database credentials are required")
+    _keys = [os.environ.get(name, "").strip() for name in
+             ("DJANGO_SECRET_KEY", "JWT_SECRET_KEY", "INTERNAL_SERVICE_KEY")]
+    if len(set(_keys)) != 3 or any(
+        len(key) < 32 or any(marker in key.lower() for marker in
+                            ("insecure", "change-me", "change-in", "replace", "example", "docker-secret", "ec-internal-shared"))
+        for key in _keys
+    ):
+        raise ImproperlyConfigured("Supply distinct non-default application, JWT and internal keys")

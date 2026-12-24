@@ -14,6 +14,8 @@ RUN pnpm install --frozen-lockfile
 
 COPY apps/admin ./apps/admin
 
+ARG NEXT_PUBLIC_ADMIN_MAP_STYLE_URL=""
+ENV NEXT_PUBLIC_ADMIN_MAP_STYLE_URL=$NEXT_PUBLIC_ADMIN_MAP_STYLE_URL
 ARG NEXT_PUBLIC_API_URL=http://localhost:80/api/v1
 ARG NEXT_PUBLIC_STORE_URL=http://localhost:3000
 

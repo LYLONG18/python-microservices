@@ -1,6 +1,6 @@
 # BASE-003 · Reproducible tooling
 
-P0 · Ready for merge · [Tracker](../PROGRESS.md) · [Workflow](../WORKFLOW.md)
+P0 · Completed · [Tracker](../PROGRESS.md) · [Workflow](../WORKFLOW.md)
 
 ## Prerequisites
 
@@ -27,5 +27,5 @@ Suggested branch `feat/BASE-003-reproducible-tooling`
 |---|---|
 | Tests and artifacts | Python 3.12.16 with the universal lock passed all 120 Django tests via scripts/run_all_tests.py. Node 22.24.0 passed 72 app tests and 18 map tests. pnpm 10.30.0 frozen lockfile validation passed. Windows denied workspace symlinks after package extraction, so local app tests used copies of the two workspace packages. Require a clean Linux install and build in CI. |
 | Changed files and rollback | See [setup instructions](../ENVIRONMENT.md). Revert the workflow, version pins, dependency inputs and test runner together. Existing deployment images retain their minor version tags. |
-| Commit and PR | feat/BASE-003-reproducible-tooling into development |
-| CI and development merge | Pending |
+| Commit and PR | [PR 4](https://github.com/LYLONG18/python-microservices/pull/4) · c9c92c9 |
+| CI and development merge | Backend, frontend and security workflows passed. Merged into development as 5e02f94. |

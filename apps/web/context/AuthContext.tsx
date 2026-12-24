@@ -162,83 +162,54 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (googlePayload?.email) payload.email = googlePayload.email.trim().toLowerCase();
     if (googlePayload?.name) payload.name = googlePayload.name.trim();
 
-    try {
-      const endpoint = `${getApiBase()}/auth/google/`;
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        const msg =
-          err.error ||
-          err.detail ||
-          (typeof err === "string" ? err : JSON.stringify(err)) ||
-          "Google authentication failed on server.";
-        throw new Error(msg);
-      }
-
-      const data = await res.json();
-      const accessToken = data.tokens?.access || data.access || "";
-      const rawUser = data.user || {};
-      const defaultAddr = rawUser.addresses?.[0] || {};
-
-      const targetUser: User = {
-        id: String(rawUser.id || `google-${Date.now()}`),
-        name: rawUser.first_name || rawUser.last_name
-          ? `${rawUser.first_name || ""} ${rawUser.last_name || ""}`.trim()
-          : payload.name || "Google User",
-        email: rawUser.email || payload.email || "fixture1@example.com",
-        phone: rawUser.phone || defaultAddr.phone || "",
-        telegram: rawUser.telegram || defaultAddr.telegram || "",
-        address: {
-          cityProvince: defaultAddr.city_province || "Phnom Penh",
-          khanDistrict: defaultAddr.khan_district || "Chamkarmon",
-          sangkatCommune: defaultAddr.sangkat_commune || "Boeung Keng Kang 1",
-          streetAddress: defaultAddr.street_address || "Sample Location 0",
-          landmark: defaultAddr.landmark || "",
-          country: "Cambodia",
-        },
-      };
-
-      setUser(targetUser);
-      setToken(accessToken);
-      setStorageItem(AUTH_USER_KEY, targetUser);
-      setStorageItem(AUTH_TOKEN_KEY, accessToken);
-      return { success: true };
-    } catch (err: unknown) {
-      // If code or id_token was supplied, this is a real OAuth flow: do NOT swallow error with static fallback!
-      if (googlePayload?.code || googlePayload?.id_token) {
-        console.error("Google OAuth authentication failed:", err);
-        throw err;
-      }
-
-      // Offline demo fallback when no code or credentials were provided
-      console.warn("Backend Google auth unavailable, falling back to local Google user:", err);
-      const fallbackUser: User = {
-        id: `google-user-${Date.now()}`,
-        name: payload.name || "Alex Morgan",
-        email: payload.email || "fixture2@example.com",
-        phone: "000000011",
-        telegram: "demo-profile-2",
-        address: {
-          cityProvince: "Phnom Penh",
-          khanDistrict: "Chamkarmon",
-          sangkatCommune: "Boeung Keng Kang 1 (BKK1)",
-          streetAddress: "Sample Location 3",
-          landmark: "Sample Location 4",
-          country: "Cambodia",
-        },
-      };
-      const mockToken = `mock-google-jwt-${Date.now()}`;
-      setUser(fallbackUser);
-      setToken(mockToken);
-      setStorageItem(AUTH_USER_KEY, fallbackUser);
-      setStorageItem(AUTH_TOKEN_KEY, mockToken);
-      return { success: true, message: "Logged in via Google" };
+    if (!process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID?.trim() || (!payload.code && !payload.id_token)) {
+      throw new Error("Google sign-in is unavailable.");
     }
+    const endpoint = `${getApiBase()}/auth/google/`;
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      const msg =
+        err.error ||
+        err.detail ||
+        (typeof err === "string" ? err : JSON.stringify(err)) ||
+        "Google authentication failed on server.";
+      throw new Error(msg);
+    }
+
+    const data = await res.json();
+    const accessToken = data.tokens?.access || data.access || "";
+    const rawUser = data.user || {};
+    const defaultAddr = rawUser.addresses?.[0] || {};
+
+    const targetUser: User = {
+      id: String(rawUser.id || `google-${Date.now()}`),
+      name: rawUser.first_name || rawUser.last_name
+        ? `${rawUser.first_name || ""} ${rawUser.last_name || ""}`.trim()
+        : payload.name || "Google User",
+      email: rawUser.email || payload.email || "fixture1@example.com",
+      phone: rawUser.phone || defaultAddr.phone || "",
+      telegram: rawUser.telegram || defaultAddr.telegram || "",
+      address: {
+        cityProvince: defaultAddr.city_province || "Phnom Penh",
+        khanDistrict: defaultAddr.khan_district || "Chamkarmon",
+        sangkatCommune: defaultAddr.sangkat_commune || "Boeung Keng Kang 1",
+        streetAddress: defaultAddr.street_address || "Sample Location 0",
+        landmark: defaultAddr.landmark || "",
+        country: "Cambodia",
+      },
+    };
+
+    setUser(targetUser);
+    setToken(accessToken);
+    setStorageItem(AUTH_USER_KEY, targetUser);
+    setStorageItem(AUTH_TOKEN_KEY, accessToken);
+    return { success: true };
   }, []);
 
   const loginWithDemo = async (demoIndex = 0) => {
