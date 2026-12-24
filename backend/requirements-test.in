@@ -1,0 +1,8 @@
+-r ecommerce-django-backend/requirements.txt
+-r services/user-service/requirements.txt
+-r services/product-service/requirements.txt
+-r services/order-service/requirements.txt
+-r services/payment-service/requirements.txt
+-r services/notification-service/requirements.txt
+pytest
+pytest-django

@@ -8,6 +8,7 @@ SERVICES = [
     "order-service",
     "payment-service",
     "notification-service",
+    "../ecommerce-django-backend",
 ]
 
 def main():
@@ -16,13 +17,13 @@ def main():
     all_passed = True
 
     print("=" * 60)
-    print("RUNNING UNIT TESTS ACROSS ALL 5 MICROSERVICES")
+    print("RUNNING UNIT TESTS ACROSS ALL 5 MICROSERVICES AND LEGACY DJANGO")
     print("=" * 60)
 
     for service in SERVICES:
-        svc_path = services_dir / service
+        svc_path = (services_dir / service).resolve()
         print(f"\n---> Testing {service} ({svc_path})...")
-        cmd = [sys.executable, "-m", "pytest", "-v"]
+        cmd = [sys.executable, "-m", "pytest", "-q", "--tb=short"]
         result = subprocess.run(cmd, cwd=str(svc_path))
         if result.returncode != 0:
             print(f"[FAIL] {service} tests failed with exit code {result.returncode}")
@@ -32,7 +33,7 @@ def main():
 
     print("\n" + "=" * 60)
     if all_passed:
-        print("ALL MICROSERVICE TEST SUITES PASSED! (100%)")
+        print("ALL DJANGO TEST SUITES PASSED! (100%)")
         sys.exit(0)
     else:
         print("SOME TESTS FAILED! PLEASE REVIEW OUTPUT ABOVE.")

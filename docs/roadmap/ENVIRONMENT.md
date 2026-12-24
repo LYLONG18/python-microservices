@@ -28,3 +28,45 @@ Check each service health endpoint on its host port as well. For Next hot reload
 Google OAuth, Search Console, SMTP and Telegram require real owner values. Credentials are blank. Mail host is a local placeholder, with no mail catcher deployed. Map styles and OSRM use app defaults until a provider is chosen. Production needs approved endpoints, domains, secrets, restricted CORS and TLS. Service-level database passwords are fixed by Compose and SQL. Rotate them together under DOCKER-001. Host CORS is restricted to the two apps where supported. Compose only forwards variables explicitly listed in its YAML. Debug defaults require a separate production profile.
 
 Neither local file generation nor demo verification being off removes existing Bakong fallback strings from source or Compose. Avoid provider calls and use mocked payment tests. The Kubernetes local overlay enables demo verification independently of Compose.
+
+## BASE-003 · Pinned local tools
+
+Use Node 22.24.0 from .node-version, pnpm 10.30.0 from the root packageManager field and CPython 3.12.16 from .python-version. These match the successful development CI baseline. Use a version manager or install those exact releases. The commands below start in the repository root on development. Avoid npm install inside apps/web. The root pnpm-lock.yaml is the workspace dependency source.
+
+```sh
+node --version
+corepack enable
+pnpm --version
+pnpm install --frozen-lockfile
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm build
+```
+
+Start pnpm dev:web and pnpm dev:admin in separate terminals. Open http://localhost:3000 and http://localhost:3001/login. For API calls configure the private files above and start the default Compose profile without the two frontends. If a restricted Windows host refuses workspace links, use a supported development environment that permits them. Do not commit copies of workspace packages or regenerate the lockfile to work around a permissions error.
+
+### Django test environment
+
+Verify python --version before creating the environment. Use python3.12 if python points to a different interpreter.
+
+```sh
+python -m venv .venv
+# PowerShell
+.venv\Scripts\Activate.ps1
+# On macOS or Linux use this instead
+# source .venv/bin/activate
+python -m pip install -r backend/requirements-test.lock
+python -m pip check
+python scripts/run_all_tests.py
+```
+
+This runs five microservices and the legacy backend in separate processes with their own pytest settings. A nonzero exit means at least one suite failed. No live database or provider credentials are needed for unit tests. Each backend CI matrix job installs only its declared requirements plus pytest and pytest-django under the same version constraints. This keeps missing dependencies visible. The security workflow audits the entire Python test lock and the production pnpm dependency graph.
+
+### Updating pins
+
+Change tool versions in their version files or the root packageManager field. Keep the pnpm version in both frontend Dockerfiles aligned. The Docker base images track the matching runtime major or minor line. Exact runtime image digests and production Python locks are separate container work. After a dependency change, regenerate the affected lock from the repository root, inspect the diff and repeat the clean installation and test steps. For Python use uv 0.13.13 with the pinned interpreter.
+
+```sh
+uv pip compile backend/requirements-test.in --python 3.12.16 --universal --no-header --no-annotate -o backend/requirements-test.lock
+```

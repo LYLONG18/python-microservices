@@ -109,11 +109,13 @@
 ## 🚀 Quick Start
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) `>= 20.0.0`
-- [pnpm](https://pnpm.io/) `>= 10.0.0`
-- [Python](https://www.python.org/) `>= 3.12.0`
+- [Node.js](https://nodejs.org/) `22.24.0`
+- [pnpm](https://pnpm.io/) `10.30.0`
+- [Python](https://www.python.org/) `3.12.16`
 - [Docker & Docker Compose](https://www.docker.com/) `>= 24.0.0`
 - Optional: [kubectl](https://kubernetes.io/docs/tasks/tools/) & [Minikube](https://minikube.sigs.k8s.io/) for Kubernetes deployments
+
+For a clean checkout, see [pinned tools and local test commands](docs/roadmap/ENVIRONMENT.md).
 
 ### Option 1: Full Docker Compose Environment (Recommended)
 
@@ -121,8 +123,8 @@ Boot the entire microservices stack, database, gateway, and frontends with a sin
 
 ```bash
 # Clone the repository
-git clone https://github.com/sengtri457/Ec-monorepo.git
-cd Ec-monorepo
+git clone https://github.com/LYLONG18/python-microservices.git
+cd python-microservices
 
 # Start all microservices, API Gateway, and PostgreSQL
 docker compose -f infrastructure/docker/docker-compose.yml --profile all up --build -d
@@ -134,7 +136,7 @@ docker compose -f infrastructure/docker/docker-compose.yml ps
 Access points:
 - **Web Storefront:** [http://localhost:3000](http://localhost:3000)
 - **Admin Dispatch Portal:** [http://localhost:3001](http://localhost:3001)
-- **API Gateway Entrypoint:** [http://localhost:8000/api/v1/](http://localhost:8000/api/v1/)
+- **API Gateway Entrypoint:** [http://localhost/api/v1/](http://localhost/api/v1/)
 
 ### Option 2: Local Development with Turborepo
 
@@ -142,14 +144,14 @@ Run frontend applications locally while connecting to containerized or local bac
 
 ```bash
 # 1. Install monorepo dependencies
-pnpm install
+pnpm install --frozen-lockfile
 
 # 2. Run all frontend applications concurrently
 pnpm dev
 
 # 3. Or run specific apps
-pnpm --filter @ec/web dev    # Port 3000
-pnpm --filter @ec/admin dev  # Port 3001
+pnpm --filter web dev    # Port 3000
+pnpm --filter admin dev  # Port 3001
 ```
 
 ### Option 3: Kubernetes (Kustomize / Minikube)
@@ -199,7 +201,7 @@ pnpm typecheck
 # Run frontend ESLint checks
 pnpm lint
 
-# Run all backend microservice pytest suites (88/88 tests)
+# Run all six Django suites after installing backend/requirements-test.lock
 python scripts/run_all_tests.py
 
 # Check for database migration drift
