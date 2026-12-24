@@ -8,8 +8,8 @@ PLAN-001 covers the audit and planning handoff. It is separate from these 98 tas
 | [BASE-002](tasks/BASE-002.md) | Bootstrap development | P0 | BASE-001 | Completed · [PR 1](https://github.com/LYLONG18/python-microservices/pull/1) |
 | [BASE-003](tasks/BASE-003.md) | Reproducible tooling | P0 | BASE-002 | Completed · [PR 4](https://github.com/LYLONG18/python-microservices/pull/4) |
 | [BASE-004](tasks/BASE-004.md) | Configuration drift | P0 | BASE-003 | Completed · [PR 5](https://github.com/LYLONG18/python-microservices/pull/5) |
-| [BASE-005](tasks/BASE-005.md) | Service ownership | P0 | BASE-003 | Ready for merge |
-| [BASE-006](tasks/BASE-006.md) | Local smoke baseline | P0 | BASE-004 | Pending |
+| [BASE-005](tasks/BASE-005.md) | Service ownership | P0 | BASE-003 | Completed · [PR 6](https://github.com/LYLONG18/python-microservices/pull/6) |
+| [BASE-006](tasks/BASE-006.md) | Local smoke baseline | P0 | BASE-004 | Testing |
 | [BASE-007](tasks/BASE-007.md) | Branch checks | P0 | BASE-002 | Pending |
 | [BRAND-001](tasks/BRAND-001.md) | Name and positioning | P1 | BASE-002 | Pending |
 | [BRAND-002](tasks/BRAND-002.md) | Logo family | P1 | BRAND-001 | Pending |
