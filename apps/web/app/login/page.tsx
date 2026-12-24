@@ -6,6 +6,8 @@ import Script from "next/script";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 
+const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID?.trim();
+
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -22,10 +24,11 @@ function LoginForm() {
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
 
   const handleGoogleSignIn = () => {
+    if (!googleClientId) return;
     setIsGoogleLoading(true);
     setError(null);
 
-    const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+    const clientId = googleClientId;
     if (clientId && typeof window !== "undefined") {
       const redirectUri = `${window.location.origin}/auth/callback/google`;
       const params = new URLSearchParams({
@@ -41,22 +44,11 @@ function LoginForm() {
       return;
     }
 
-    // Graceful offline/demo fallback when client ID is not yet provided
-    (async () => {
-      try {
-        await loginWithGoogle();
-        router.push(redirectUrl);
-      } catch (err: unknown) {
-        setError(err instanceof Error ? err.message : "Google authentication failed.");
-      } finally {
-        setIsGoogleLoading(false);
-      }
-    })();
   };
 
   // Optional real Google Identity Services callback if client ID configured
   useEffect(() => {
-    const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+    const clientId = googleClientId;
     if (!clientId || typeof window === "undefined") return;
 
     const handleCredentialResponse = async (response: { credential?: string }) => {
@@ -271,6 +263,7 @@ function LoginForm() {
           </button>
         </form>
 
+        {googleClientId && (<>
         {/* Divider */}
         <div className="relative my-6 text-center">
           <div className="absolute inset-0 flex items-center">
@@ -321,6 +314,8 @@ function LoginForm() {
           )}
         </button>
 
+        </>)}
+
         {/* Guest checkout fallback */}
         <div className="mt-8 pt-6 border-t border-border text-center">
           <Link
@@ -338,7 +333,7 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <>
-      <Script src="https://accounts.google.com/gsi/client" strategy="afterInteractive" />
+      {googleClientId && <Script src="https://accounts.google.com/gsi/client" strategy="afterInteractive" />}
       <Suspense
         fallback={
           <div className="mx-auto flex min-h-[50vh] max-w-md items-center justify-center">

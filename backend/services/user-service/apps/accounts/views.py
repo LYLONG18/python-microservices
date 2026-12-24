@@ -125,7 +125,7 @@ class GoogleAuthView(APIView):
             if not client_id or not client_secret:
                 return Response(
                     {"error": "Google OAuth is not properly configured on the server (missing client credentials)."},
-                    status=status.HTTP_500_INTERNAL_SERVER_ERROR
+                    status=status.HTTP_503_SERVICE_UNAVAILABLE
                 )
 
             try:
@@ -195,7 +195,7 @@ class GoogleAuthView(APIView):
             if not client_id:
                 return Response(
                     {"error": "Google OAuth client ID is not configured on the server."},
-                    status=status.HTTP_500_INTERNAL_SERVER_ERROR
+                    status=status.HTTP_503_SERVICE_UNAVAILABLE
                 )
             try:
                 verify_resp = requests.get(

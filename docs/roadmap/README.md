@@ -1,6 +1,6 @@
 # Delivery plan
 
-**Next task** — [BASE-003 · reproducible tooling](tasks/BASE-003.md). The [import review](tasks/BASE-001.md) and [development bootstrap](tasks/BASE-002.md) are complete for the current tree. Use [the tracker](PROGRESS.md) for dependencies and delivery records.
+Use [the task tracker](PROGRESS.md) to choose the next open task. Follow [the setup guide](ENVIRONMENT.md) for pinned dependencies and configuration checks.
 
 ## Milestones and exit conditions
 

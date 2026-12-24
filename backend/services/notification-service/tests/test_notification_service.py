@@ -252,3 +252,16 @@ class TestNotificationService:
         assert after_count.json()['unread_count'] == 0
         assert Notification.objects.get(id=second['id']).is_read is True
 
+
+def test_unconfigured_providers_do_not_send(monkeypatch):
+    from types import SimpleNamespace
+    from unittest.mock import patch
+    from apps.notifications.views import _dispatch_notification
+
+    for name in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "SMTP_USER", "SMTP_PASSWORD"):
+        monkeypatch.setenv(name, "")
+    with patch("requests.post") as post, patch("smtplib.SMTP") as smtp:
+        for channel in ("EMAIL", "TELEGRAM"):
+            _dispatch_notification(SimpleNamespace(channel=channel, id=1, recipient="demo@example.com"))
+        post.assert_not_called()
+        smtp.assert_not_called()

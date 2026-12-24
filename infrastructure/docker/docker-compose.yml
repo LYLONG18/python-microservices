@@ -36,6 +36,7 @@ services:
       sh -c "python manage.py migrate --noinput &&
              gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --threads 2 --timeout 60 --reload"
     environment:
+      - APP_ENV=${APP_ENV:-development}
       - DJANGO_DEBUG=${DJANGO_DEBUG:-True}
       - DJANGO_SECRET_KEY=${USER_SERVICE_SECRET_KEY:-user-service-docker-secret-key-12345}
       - DJANGO_ALLOWED_HOSTS=${DJANGO_ALLOWED_HOSTS:-*}
@@ -78,6 +79,7 @@ services:
       sh -c "python manage.py migrate --noinput &&
              gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --threads 2 --timeout 60 --reload"
     environment:
+      - APP_ENV=${APP_ENV:-development}
       - DJANGO_DEBUG=${DJANGO_DEBUG:-True}
       - DJANGO_SECRET_KEY=${PRODUCT_SERVICE_SECRET_KEY:-product-service-docker-secret-key-12345}
       - DJANGO_ALLOWED_HOSTS=${DJANGO_ALLOWED_HOSTS:-*}
@@ -118,6 +120,7 @@ services:
       sh -c "python manage.py migrate --noinput &&
              gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --threads 2 --timeout 60 --reload"
     environment:
+      - APP_ENV=${APP_ENV:-development}
       - DJANGO_DEBUG=${DJANGO_DEBUG:-True}
       - DJANGO_SECRET_KEY=${ORDER_SERVICE_SECRET_KEY:-order-service-docker-secret-key-12345}
       - DJANGO_ALLOWED_HOSTS=${DJANGO_ALLOWED_HOSTS:-*}
@@ -164,6 +167,7 @@ services:
       sh -c "python manage.py migrate --noinput &&
              gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --threads 2 --timeout 60"
     environment:
+      - APP_ENV=${APP_ENV:-development}
       - DJANGO_DEBUG=${DJANGO_DEBUG:-True}
       - DJANGO_SECRET_KEY=${PAYMENT_SERVICE_SECRET_KEY:-payment-service-docker-secret-key-12345}
       - DJANGO_ALLOWED_HOSTS=${DJANGO_ALLOWED_HOSTS:-*}
@@ -174,7 +178,7 @@ services:
       - DB_HOST=postgres
       - DB_PORT=5432
       - ORDER_SERVICE_URL=http://order-service:8000
-      - ALLOW_DEMO_PAYMENT_VERIFICATION=${ALLOW_DEMO_PAYMENT_VERIFICATION:-true}
+      - ALLOW_DEMO_PAYMENT_VERIFICATION=${ALLOW_DEMO_PAYMENT_VERIFICATION:-false}
       - BAKONG_ACCOUNT_ID=${BAKONG_ACCOUNT_ID:-clothes@abaa}
       - BAKONG_MERCHANT_NAME=${BAKONG_MERCHANT_NAME:-Clothes Apparel Co}
       - BAKONG_MERCHANT_CITY=${BAKONG_MERCHANT_CITY:-Phnom Penh}
@@ -214,6 +218,7 @@ services:
       sh -c "python manage.py migrate --noinput &&
              gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --threads 2 --timeout 60"
     environment:
+      - APP_ENV=${APP_ENV:-development}
       - DJANGO_DEBUG=${DJANGO_DEBUG:-True}
       - DJANGO_SECRET_KEY=${NOTIFICATION_SERVICE_SECRET_KEY:-notification-service-docker-secret-key-12345}
       - DJANGO_ALLOWED_HOSTS=${DJANGO_ALLOWED_HOSTS:-*}
@@ -289,6 +294,8 @@ services:
         NEXT_PUBLIC_STORE_URL: ${NEXT_PUBLIC_STORE_URL:-http://localhost:3000}
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
         NEXT_PUBLIC_ALLOW_DEMO_PAYMENT: ${NEXT_PUBLIC_ALLOW_DEMO_PAYMENT:-false}
+        NEXT_PUBLIC_MAP_STYLE_URL: ${NEXT_PUBLIC_MAP_STYLE_URL:-}
+        NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION:-}
         NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${NEXT_PUBLIC_GOOGLE_CLIENT_ID:-}
         BAKONG_ACCOUNT_ID: ${BAKONG_ACCOUNT_ID:-clothes@abaa}
         BAKONG_MERCHANT_NAME: ${BAKONG_MERCHANT_NAME:-Clothes Apparel Co}
@@ -302,6 +309,7 @@ services:
       - PORT=3000
       - HOSTNAME=0.0.0.0
       - INTERNAL_API_URL=http://gateway/api/v1
+      - OSRM_BASE_URL=${OSRM_BASE_URL:-}
       - SITE_URL=${SITE_URL:-http://localhost:3000}
       - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:80/api/v1}
       - NEXT_PUBLIC_STORE_URL=${NEXT_PUBLIC_STORE_URL:-http://localhost:3000}
@@ -328,6 +336,7 @@ services:
       context: ../..
       dockerfile: apps/admin/Dockerfile
       args:
+        NEXT_PUBLIC_ADMIN_MAP_STYLE_URL: ${NEXT_PUBLIC_ADMIN_MAP_STYLE_URL:-}
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:80/api/v1}
         NEXT_PUBLIC_STORE_URL: ${NEXT_PUBLIC_STORE_URL:-http://localhost:3000}
     container_name: ec-admin
